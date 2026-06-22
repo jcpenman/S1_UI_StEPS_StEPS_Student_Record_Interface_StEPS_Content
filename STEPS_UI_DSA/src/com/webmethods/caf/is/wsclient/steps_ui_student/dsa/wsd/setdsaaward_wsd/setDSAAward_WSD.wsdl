@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="setDSAAward_WSD" targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="setDSAAwardInput" type="tns:setDSAAwardInput"/>
+          <xsd:element name="setDSAAwardResponse" type="tns:setDSAAwardResponse"/>
+          <xsd:complexType name="setDSAAwardInput">
+            <xsd:sequence>
+              <xsd:element name="user" nillable="true" type="xsd:string"/>
+              <xsd:element name="operation" nillable="true" type="xsd:string"/>
+              <xsd:element name="holdAward" nillable="true" type="xsd:string"/>
+              <xsd:element name="studCrseYrId" nillable="true" type="xsd:string"/>
+              <xsd:element name="awardStatus" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="setDSAAwardResponse">
+            <xsd:sequence>
+              <xsd:element name="errorMessage" nillable="true" type="xsd:string"/>
+              <xsd:element name="showErrorPopUp" nillable="true" type="xsd:boolean"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="setDSAAward_WSD_PortType_setDSAAwardResponse">
+    <wsdl:part name="parameters" element="tns:setDSAAwardResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="setDSAAward_WSD_PortType_setDSAAwardInput">
+    <wsdl:part name="parameters" element="tns:setDSAAwardInput">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="setDSAAward_WSD_PortType">
+    <wsdl:operation name="setDSAAward">
+      <wsdl:input message="tns:setDSAAward_WSD_PortType_setDSAAwardInput">
+    </wsdl:input>
+      <wsdl:output message="tns:setDSAAward_WSD_PortType_setDSAAwardResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_Flow_Application_setDSAAward_WSD_Binder" type="tns:setDSAAward_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="setDSAAward">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_Flow_Application_setDSAAward_WSD_Binder_setDSAAward" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.setDSAAward_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_Flow_Application_setDSAAward_WSD_Port" binding="tns:STEPS_UI_Student_DSA_Flow_Application_setDSAAward_WSD_Binder">
+      <soap:address location="http://s5863v:5555/ws/STEPS_UI_Student.DSA.WSD:setDSAAward_WSD/STEPS_UI_Student_DSA_Flow_Application_setDSAAward_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

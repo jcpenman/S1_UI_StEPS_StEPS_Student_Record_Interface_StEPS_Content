@@ -1,0 +1,779 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<view>
+  <property name='pageManagedBean' value='DsaawardView' />
+  <property name='preferencesBean' value='Dsa' />
+  <design-time-attribute name='portlet' value='DSA' />
+  <control component-type='com.webmethods.caf.faces.command.CommandForm' renderer-type='com.webmethods.caf.faces.Form'>
+    <property name='defaultFocus' value='_first' />
+    <property name='id' value='awardForm' />
+    <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+      <property name='id' value='blockPanel' />
+      <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertyGroup'>
+        <property name='id' value='awardNoticePropertyGroup' />
+        <property name='label' value='Award Notice' />
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='holdAwardNoticeStaticRow' />
+          <property name='width' value='100%' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='spacerStaticCell' />
+            <property name='width' value='70%' />
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='warningMessageText' />
+              <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold' />
+              <property name='value' value='#{DsaawardView.setDSAAward.result.errorMessage}' />
+            </control>
+            <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+              <property name='id' value='warningMessageText1' />
+              <property name='style' value='font-size: 12px; color: #FF0000; font-weight: bold' />
+              <property name='value' value='#{DsaawardView.getDSAAwardData.result.warningMessage}' />
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='align' value='right' />
+            <property name='id' value='holdAwardNoticeStaticCell' />
+            <control component-type='javax.faces.HtmlSelectBooleanCheckbox' renderer-type='com.webmethods.caf.faces.Checkbox'>
+              <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+              <property name='id' value='holdAwardNoticeCheckbox' />
+              <property name='label' value='Hold Award Notice' />
+              <property name='value' value='#{DsaawardView.getDSAAwardData.result.holdAwardNotice}' />
+            </control>
+          </control>
+        </control>
+        <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+          <property name='id' value='staticRow' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='publishStatusStaticCell' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <property name='id' value='publishStatusSubGroup' />
+              <property name='label' value='Publish Status' />
+              <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                <property name='id' value='htmlOutputText' />
+                <property name='raw' value='true' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.publishStatus}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+            <property name='id' value='awardStatusStaticCell' />
+            <property name='width' value='50%' />
+            <control component-type='com.webmethods.caf.faces.panel.PropertyGroup' renderer-type='com.webmethods.caf.faces.panel.PropertySubGroup'>
+              <property name='id' value='awardStatusSubGroup' />
+              <property name='label' value='Award Status' />
+              <control component-type='com.webmethods.caf.faces.SelectOneMenu' renderer-type='com.webmethods.caf.faces.Menu'>
+                <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+                <property name='disabledClass' value='disabled' />
+                <property name='enabledClass' value='enabled' />
+                <property name='id' value='htmlSelectOneMenu' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.awardStatus}' />
+                <control component-type='javax.faces.SelectItem' renderer-type=''>
+                  <property name='id' value='selectItem' />
+                  <property name='itemLabel' value='Please select' />
+                  <property name='itemValue' value='0' />
+                  <property name='value' value='0' />
+                </control>
+                <control component-type='javax.faces.SelectItems' renderer-type=''>
+                  <property name='id' value='selectItems' />
+                  <property name='value' value='#{DsaawardView.awardStatusDDProvider}' />
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='consumablesBlockPanel' />
+          <property name='rendered' value='#{DsaawardView.showConsumable}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='consumablesTitleStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='consumableTitleStaticCell' />
+              <property name='width' value='50%' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header2' />
+                <property name='value' value='CONSUMABLES' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell13' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header83' />
+                <property name='value' value='&#163;' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='consumableAmountStaticCell' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header3' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.consumablesMaxAmount}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='staticRow1' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='asyncTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{DsaawardView.consumablesProvider}' />
+                <property name='var' value='row' />
+                <property name='width' value='100%' />
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='productNameTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Product Name' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText3' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.consumablesProvider.productName}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='costTableColumn' />
+                  <property name='width' value='20%' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Cost' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText1' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.consumablesProvider.productValue}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='equipmentBlockPanel' />
+          <property name='rendered' value='#{DsaawardView.showESA}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='equipmentTitleStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='equipmentTitleStaticCell' />
+              <property name='width' value='50%' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header1' />
+                <property name='value' value='EQUIPMENT, SOFTWARE AND ACCESSORIES' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell12' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header82' />
+                <property name='value' value='&#163;' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='equipmentAmountStaticCell' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header4' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.esaMaxAmount}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='equipmentTableStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='equipmentTableStaticCell1' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='equipmentTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{DsaawardView.esaProvider}' />
+                <property name='var' value='row' />
+                <property name='width' value='100%' />
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='itemTypeTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText3' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Item Type' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.esaProvider.itemType}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='productNameTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Product/Supplier Name' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.esaProvider.productName}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='productDescriptionTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText1' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Product Description' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.esaProvider.productDescription}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='costTableColumn' />
+                  <property name='width' value='20%' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Cost' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.esaProvider.productValue}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='nmphBlockPanel' />
+          <property name='rendered' value='#{DsaawardView.showNMPH}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='nmphTitleStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='nmphTitleStaticCell' />
+              <property name='width' value='50%' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header' />
+                <property name='value' value='NON MEDICAL PERSONAL HELP (NMPH)' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell1' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header8' />
+                <property name='value' value='&#163;' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='nmphAmountStaticCell' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header5' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.nmphMaxAmount}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='nmphTableStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='nmphTableStaticCell' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='nmphTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{DsaawardView.nmphProvider}' />
+                <property name='var' value='row' />
+                <property name='width' value='100%' />
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='categoryTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText3' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Category' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.dsaCategory}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='supportTypeTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Type of Support' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.nmphTypeOfSupport}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='recommendedProviderTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText1' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Recommended Provider' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.recommendedProvider}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='hourlyRateTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Hourly Rate' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.nmphHourlyRate}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='hoursTableColumn1' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText31' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Hours' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.nmphHours}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='numberWeeksTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText32' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Number of Weeks' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.nmphWeeks}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='maxAmountTableColumn1' />
+                  <property name='width' value='20%' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText33' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Amount Awarded' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.nmphProvider.amountAwarded}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='travelBlockPanel' />
+          <property name='rendered' value='#{DsaawardView.showTravel}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='travelTitleStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='travelTitleStaticCell' />
+              <property name='width' value='50%' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header7' />
+                <property name='value' value='TRAVEL' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell11' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header81' />
+                <property name='value' value='&#163;' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='travelAmountStaticCell' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header6' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.travelMaxAmount}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='travelTableStaticRow' />
+            <property name='width' value='100%' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='travelTableStaticCell' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='travelTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{DsaawardView.travelProvider}' />
+                <property name='var' value='row' />
+                <property name='width' value='100%' />
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='travelTypeTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Type of Travel' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText3' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.dsaCategory}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='travelRecommendedProviderTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText241' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Recommended Provider' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText71' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelRecommendedProvider}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='journeyFromTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText1' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Journey From' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText8' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelStartPostcode}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='journeyToTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Journey To' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelEndPostcode}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='costJourneyTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText21' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Cost per Journey' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelCosts}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='weekJourneyTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText22' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Journeys per Week' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelJourneys}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='weeksTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText23' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Weeks' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.travelWeeks}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='amountAwardedTableColumn' />
+                  <property name='width' value='20%' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText24' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Amount Awarded' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.travelProvider.amountAwarded}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='accomBlockPanel' />
+          <property name='rendered' value='#{DsaawardView.showAccom}' />
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='accomTitleStaticRow' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='accomTitleStaticCell' />
+              <property name='width' value='50%' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header91' />
+                <property name='value' value='ACCOMMODATION ALLOWANCE' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='staticCell3' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header9' />
+                <property name='value' value='&#163;' />
+              </control>
+            </control>
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='accomAmountStaticCell' />
+              <control component-type='com.webmethods.caf.faces.output.Header' renderer-type='com.webmethods.caf.faces.output.Header'>
+                <property name='id' value='header10' />
+                <property name='value' value='#{DsaawardView.getDSAAwardData.result.accomMaxAmount}' />
+              </control>
+            </control>
+          </control>
+          <control component-type='com.webmethods.caf.faces.panel.StaticRow' renderer-type='com.webmethods.caf.faces.panel.StaticRow'>
+            <property name='id' value='staticRow3' />
+            <control component-type='com.webmethods.caf.faces.panel.StaticCell' renderer-type='com.webmethods.caf.faces.panel.StaticCell'>
+              <property name='id' value='accomTableStaticCell' />
+              <property name='width' value='100%' />
+              <control component-type='com.webmethods.caf.faces.table.AsyncTable' renderer-type='com.webmethods.caf.faces.table.AsyncTable'>
+                <property name='footerClass' value='portlet-section-footer' />
+                <property name='headerClass' value='portlet-section-subheader' />
+                <property name='id' value='accomAsyncTable' />
+                <property name='rowClasses' value='portlet-section-body,portlet-section-alternate' />
+                <property name='rows' value='10' />
+                <property name='selectedRowClass' value='portlet-section-selected' />
+                <property name='value' value='#{DsaawardView.accomProvider}' />
+                <property name='var' value='row' />
+                <property name='width' value='100%' />
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='accomTypeTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText8' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Accommodation Type' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText9' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.accomProvider.dsaCategory}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='accomStandardAmountTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Standard Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText10' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText4' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.accomProvider.standardCost}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='accomExceptionalAmountTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText1' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Enhanced Amount' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText11' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText7' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.accomProvider.enhancedCost}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='accomWeeksTableColumn' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText2' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Weeks' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText6' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.accomProvider.accomWeeks}' />
+                  </control>
+                </control>
+                <control component-type='com.webmethods.caf.faces.table.html.HtmlTableColumn' renderer-type='com.webmethods.caf.faces.render.table.IExtendedColumnRenderer'>
+                  <property name='id' value='accomMaxAmountTableColumn' />
+                  <property name='width' value='20%' />
+                  <facet name='header'>
+                    <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                      <property name='id' value='htmlOutputText3' />
+                      <property name='raw' value='true' />
+                      <property name='value' value='Amount Awarded' />
+                    </control>
+                  </facet>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText12' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='&#163;' />
+                  </control>
+                  <control component-type='javax.faces.HtmlOutputText' renderer-type='com.webmethods.caf.faces.Text'>
+                    <property name='id' value='htmlOutputText5' />
+                    <property name='raw' value='true' />
+                    <property name='value' value='#{DsaawardView.accomProvider.accomMaxAmount}' />
+                  </control>
+                </control>
+              </control>
+            </control>
+          </control>
+        </control>
+        <control component-type='javax.faces.HtmlPanelGroup' renderer-type='com.webmethods.caf.faces.panel.BlockPanel'>
+          <property name='id' value='buttonBlockPanel' />
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{DsaawardView.updateButton_action}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+            <property name='id' value='updateButton' />
+            <property name='refresh' value='awardForm:awardNoticePropertyGroup' />
+            <property name='value' value='UPDATE' />
+          </control>
+          <control component-type='com.webmethods.caf.faces.command.async.Button' renderer-type='com.webmethods.caf.faces.command.async.Button'>
+            <property name='action' value='#{DsaawardView.publishButton_action}' signature='java.lang.String action()' />
+            <property name='disabled' value='#{DsadsaDetailsView.dsa.editMode!=&apos;true&apos; || (!securityRoles[&quot;STEPSDSARole&quot;])}' />
+            <property name='id' value='publishButton' />
+            <property name='refresh' value='awardForm:blockPanel' />
+            <property name='value' value='PUBLISH' />
+          </control>
+        </control>
+      </control>
+    </control>
+  </control>
+</view>

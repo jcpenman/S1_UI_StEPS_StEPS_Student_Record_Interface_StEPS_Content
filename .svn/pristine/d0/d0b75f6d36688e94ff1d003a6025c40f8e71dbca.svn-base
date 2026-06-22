@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="calculateNmphRestrictedMaxAmount" targetNamespace="http://s5863v/STEPS_UI_Student.DSA.WSD:calculateNmphRestrictedMaxAmount" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.WSD:calculateNmphRestrictedMaxAmount" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://s5863v/STEPS_UI_Student.DSA.WSD:calculateNmphRestrictedMaxAmount" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.WSD:calculateNmphRestrictedMaxAmount" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="calculateNmphRestrictedMaxAmount" type="tns:calculateNmphRestrictedMaxAmount"/>
+          <xsd:element name="calculateNmphRestrictedMaxAmountResponse" type="tns:calculateNmphRestrictedMaxAmountResponse"/>
+          <xsd:complexType name="calculateNmphRestrictedMaxAmount">
+            <xsd:sequence>
+              <xsd:element name="maxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="studCrseYrId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="calculateNmphRestrictedMaxAmountResponse">
+            <xsd:sequence>
+              <xsd:element name="nmphMaxRestricted" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="calculateNmphRestrictedMaxAmount_PortType_calculateNmphRestrictedMaxAmount">
+    <wsdl:part name="parameters" element="tns:calculateNmphRestrictedMaxAmount">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="calculateNmphRestrictedMaxAmount_PortType_calculateNmphRestrictedMaxAmountResponse">
+    <wsdl:part name="parameters" element="tns:calculateNmphRestrictedMaxAmountResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="calculateNmphRestrictedMaxAmount_PortType">
+    <wsdl:operation name="calculateNmphRestrictedMaxAmount">
+      <wsdl:input message="tns:calculateNmphRestrictedMaxAmount_PortType_calculateNmphRestrictedMaxAmount">
+    </wsdl:input>
+      <wsdl:output message="tns:calculateNmphRestrictedMaxAmount_PortType_calculateNmphRestrictedMaxAmountResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_WSD_calculateNmphRestrictedMaxAmount_Binder" type="tns:calculateNmphRestrictedMaxAmount_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="calculateNmphRestrictedMaxAmount">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_WSD_calculateNmphRestrictedMaxAmount_Binder_calculateNmphRestrictedMaxAmount" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.calculateNmphRestrictedMaxAmount">
+    <wsdl:port name="STEPS_UI_Student_DSA_WSD_calculateNmphRestrictedMaxAmount_Port" binding="tns:STEPS_UI_Student_DSA_WSD_calculateNmphRestrictedMaxAmount_Binder">
+      <soap:address location="http://s5863v:5555/ws/STEPS_UI_Student.DSA.WSD:calculateNmphRestrictedMaxAmount/STEPS_UI_Student_DSA_WSD_calculateNmphRestrictedMaxAmount_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

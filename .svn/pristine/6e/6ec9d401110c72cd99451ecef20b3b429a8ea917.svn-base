@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="getDSAAwardData_WSD" targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soapjms="http://www.w3.org/2010/soapjms/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:tns="http://s5863v/STEPS_UI_Student.DSA.Flow.Application" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+          <xsd:element name="getDSAAwardData" type="tns:getDSAAwardData"/>
+          <xsd:element name="getDSAAwardDataResponse" type="tns:getDSAAwardDataResponse"/>
+          <xsd:complexType name="getDSAAwardData">
+            <xsd:sequence>
+              <xsd:element name="studCrseYrId" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="getDSAAwardDataResponse">
+            <xsd:sequence>
+              <xsd:element name="publishStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="awardStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="consumablesMaxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="esaMaxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="nmphMaxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelMaxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="accomMaxAmount" nillable="true" type="xsd:string"/>
+              <xsd:element name="holdAwardNotice" nillable="true" type="xsd:boolean"/>
+              <xsd:element maxOccurs="unbounded" name="travel" nillable="true" type="tns:travel"/>
+              <xsd:element maxOccurs="unbounded" name="nmph" nillable="true" type="tns:nmph"/>
+              <xsd:element maxOccurs="unbounded" name="esa" nillable="true" type="tns:esa"/>
+              <xsd:element maxOccurs="unbounded" name="consumables" nillable="true" type="tns:consumables"/>
+              <xsd:element maxOccurs="unbounded" name="awardStatusDD" nillable="true" type="tns:awardStatusDD"/>
+              <xsd:element maxOccurs="unbounded" name="accom" nillable="true" type="tns:accom"/>
+              <xsd:element name="changedSinceLastUpdate" nillable="true" type="xsd:string"/>
+              <xsd:element name="appStatus" nillable="true" type="xsd:string"/>
+              <xsd:element name="warningMessage" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="travel">
+            <xsd:sequence>
+              <xsd:element name="amountAwarded" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelJourneys" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelCosts" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelWeeks" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelRecommendedProvider" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsaCategory" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelStartPostcode" nillable="true" type="xsd:string"/>
+              <xsd:element name="travelEndPostcode" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="nmph">
+            <xsd:sequence>
+              <xsd:element name="nmphHours" nillable="true" type="xsd:string"/>
+              <xsd:element name="nmphHourlyRate" nillable="true" type="xsd:string"/>
+              <xsd:element name="nmphWeeks" nillable="true" type="xsd:string"/>
+              <xsd:element name="recommendedProvider" nillable="true" type="xsd:string"/>
+              <xsd:element name="nmphTypeOfSupport" nillable="true" type="xsd:string"/>
+              <xsd:element name="dsaCategory" nillable="true" type="xsd:string"/>
+              <xsd:element name="amountAwarded" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="esa">
+            <xsd:sequence>
+              <xsd:element name="itemType" nillable="true" type="xsd:string"/>
+              <xsd:element name="productName" nillable="true" type="xsd:string"/>
+              <xsd:element name="productDescription" nillable="true" type="xsd:string"/>
+              <xsd:element name="productValue" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="consumables">
+            <xsd:sequence>
+              <xsd:element name="itemType" nillable="true" type="xsd:string"/>
+              <xsd:element name="productName" nillable="true" type="xsd:string"/>
+              <xsd:element name="productDescription" nillable="true" type="xsd:string"/>
+              <xsd:element name="productValue" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="awardStatusDD">
+            <xsd:sequence>
+              <xsd:element name="awardStatusId" nillable="true" type="xsd:string"/>
+              <xsd:element name="awardStatusName" nillable="true" type="xsd:string"/>
+              <xsd:element name="awardStatusDescription" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+          <xsd:complexType name="accom">
+            <xsd:sequence>
+              <xsd:element name="dsaCategory" nillable="true" type="xsd:string"/>
+              <xsd:element name="standardCost" nillable="true" type="xsd:string"/>
+              <xsd:element name="enhancedCost" nillable="true" type="xsd:string"/>
+              <xsd:element name="accomWeeks" nillable="true" type="xsd:string"/>
+              <xsd:element name="accomMaxAmount" nillable="true" type="xsd:string"/>
+            </xsd:sequence>
+          </xsd:complexType>
+        	</xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDSAAwardData_WSD_PortType_getDSAAwardDataResponse">
+    <wsdl:part name="parameters" element="tns:getDSAAwardDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getDSAAwardData_WSD_PortType_getDSAAwardData">
+    <wsdl:part name="parameters" element="tns:getDSAAwardData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="getDSAAwardData_WSD_PortType">
+    <wsdl:operation name="getDSAAwardData">
+      <wsdl:input message="tns:getDSAAwardData_WSD_PortType_getDSAAwardData">
+    </wsdl:input>
+      <wsdl:output message="tns:getDSAAwardData_WSD_PortType_getDSAAwardDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="STEPS_UI_Student_DSA_Flow_Application_getDSAAwardData_WSD_Binder" type="tns:getDSAAwardData_WSD_PortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getDSAAwardData">
+      <soap:operation soapAction="STEPS_UI_Student_DSA_Flow_Application_getDSAAwardData_WSD_Binder_getDSAAwardData" style="document"/>
+      <wsdl:input>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body parts="parameters" use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="STEPS_UI_Student.DSA.WSD.getDSAAwardData_WSD">
+    <wsdl:port name="STEPS_UI_Student_DSA_Flow_Application_getDSAAwardData_WSD_Port" binding="tns:STEPS_UI_Student_DSA_Flow_Application_getDSAAwardData_WSD_Binder">
+      <soap:address location="http://s5863v:5555/ws/STEPS_UI_Student.DSA.WSD:getDSAAwardData_WSD/STEPS_UI_Student_DSA_Flow_Application_getDSAAwardData_WSD_Port"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
